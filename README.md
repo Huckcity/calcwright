@@ -32,11 +32,10 @@ independent judge is in [`bench/judge.py`](bench/judge.py) (MIT), so you can re-
 ## Install
 
 ```bash
-pip install calcwright --find-links https://github.com/Huckcity/calcwright/releases/expanded_assets/v0.1.0   # Python 3.9+
-npm install https://github.com/Huckcity/calcwright/releases/download/v0.1.0/calcwright-0.1.0.tgz   # Node 18+
+pip install calcwright   # Python 3.9+
+npm install https://github.com/Huckcity/calcwright/releases/download/v0.1.1/calcwright-0.1.1.tgz   # Node 18+
 ```
-CLI binaries for Linux, macOS and Windows are on the [releases page](../../releases). PyPI and npm listings are
-on the way; the commands above install the same builds from the GitHub release.
+CLI binaries for Linux, macOS and Windows are on the [releases page](../../releases).
 
 ```bash
 calcwright run model.xlsx Inputs!B2=42 --get Out!C10 -o out.xlsx
