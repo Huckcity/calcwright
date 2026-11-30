@@ -33,7 +33,7 @@ independent judge is in [`bench/judge.py`](bench/judge.py) (MIT), so you can re-
 
 ```bash
 pip install calcwright   # Python 3.9+
-npm install https://github.com/Huckcity/calcwright/releases/download/v0.1.1/calcwright-0.1.1.tgz   # Node 18+
+npm install calcwright   # Node 18+
 ```
 CLI binaries for Linux, macOS and Windows are on the [releases page](../../releases).
 
