@@ -144,6 +144,6 @@ and `GETPIVOTDATA`.
 ## Reproduce
 
 ```bash
-calcwright verify --list files.txt -j 16 --funcstats      # Calcwright's judge
+calcwright check --list files.txt -j 16 --funcstats       # Calcwright's judge
 python bench/judge.py files.txt                            # independent openpyxl judge
 ```

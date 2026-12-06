@@ -43,6 +43,33 @@ calcwright verify model.xlsx           # does it calculate the same outside Exce
 calcwright recalc generated.xlsx -o filled.xlsx   # fill values in files written by openpyxl
 ```
 
+## Verify your own workbooks, cell for cell
+
+Every workbook Excel saves carries Excel's own result for each formula. `calcwright verify` recalculates the
+workbook and compares every formula cell with that saved value, so you can test Calcwright on your files rather
+than trusting an aggregate figure.
+
+```bash
+calcwright verify --strict --details all model.xlsx
+```
+
+`--strict` counts a cell as matching only when the value Calcwright would write back is the one in the file:
+numbers bit for bit, text, booleans and errors exactly. Every formula cell with a saved value is compared,
+including calls to VBA or add-in functions. Only volatile cells (`NOW`, `TODAY`, `RAND`, `RANDBETWEEN`,
+`RANDARRAY`) and cells with no saved value are left out, and both are counted. Without `--strict`, numbers may
+differ by 1e-9 relative and unknown functions are skipped; that is the comparator behind the corpus figures.
+
+Each workbook gets a verdict: `EXACT`, `DIVERGED` (with the sheet, cell, formula, saved value and Calcwright's
+value for each divergent cell) or `NO-CHECK` (no formula cells with saved values). The exit code is 0 when every
+workbook is exact, 1 when any diverges and 2 when a file cannot be read, so it works as a CI gate. `--json` prints
+one object per workbook. `verify` runs on workbooks of any size without a licence. In Python:
+`wb.verify(strict=True, limit=None)`.
+
+In 0.1.2, functions that need the platform's maths library (trigonometric, exponential, logarithmic and power
+functions, and those built on them such as `PMT`) can differ in the last bit between builds: on Apache POI's
+47813.xlsx the glibc Python wheel reports 12 strict divergences and the static musl Linux CLI 55. One maths library
+for every platform is the next engine change.
+
 Or check a workbook in your browser, with nothing uploaded: **https://calcwright.dev/check/**
 
 ## What it covers
