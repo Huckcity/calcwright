@@ -12,8 +12,8 @@
   near −1: `ATANH(-0.99999)` was out by about 1 part in 10^12 (7,591 ulps).
 - Node/browser: `mathDigest()` returns a digest of the maths library's results, equal on every platform.
 - Browser checker: a strict, bit-for-bit comparison option.
-- Linux CLI (static musl): mimalloc replaces musl's allocator, which serialised threads. `verify -j 12` over the
-  15,871 Enron workbooks went from 58 s to 39 s.
+- Linux CLI (static musl): mimalloc replaces musl's allocator, which serialised threads. Timed on the released
+  binaries, `verify -j 12` over the 15,871 Enron workbooks spends 17–30 s in the kernel, against 60–64 s for 0.1.2.
 
 ## 0.1.2
 
