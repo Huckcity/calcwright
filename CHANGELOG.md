@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.3
+
+- One maths library on every platform. `EXP`, `LN`, `LOG`, `LOG10`, `POWER` and `^`, the trigonometric and
+  hyperbolic functions, the complex-number functions and every statistical or financial function built on them now
+  use correctly rounded implementations ([pxfm](https://crates.io/crates/pxfm), plus Calcwright's own `hypot`)
+  instead of whatever the platform provides. Results are the same bits on Linux (glibc or the static musl CLI),
+  macOS, Windows and in the browser, so `verify --strict` gives one verdict wherever you run it. In 0.1.2 the
+  static Linux CLI found 55 divergent cells in Apache POI's `47813.xlsx` and the Python wheel 12; both now find 11.
+- `ATANH` of a negative number is now correctly rounded. 0.1.2 used Rust's own formula, which loses precision
+  near −1: `ATANH(-0.99999)` was out by about 1 part in 10^12 (7,591 ulps).
+- Node/browser: `mathDigest()` returns a digest of the maths library's results, equal on every platform.
+- Browser checker: a strict, bit-for-bit comparison option.
+- Linux CLI (static musl): mimalloc replaces musl's allocator, which serialised threads. `verify -j 12` over the
+  15,871 Enron workbooks went from 58 s to 39 s.
+
 ## 0.1.2
 
 - `calcwright verify --strict`: bit-for-bit comparison with the values saved in the file, every formula cell with

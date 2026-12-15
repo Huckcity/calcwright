@@ -65,10 +65,11 @@ workbook is exact, 1 when any diverges and 2 when a file cannot be read, so it w
 one object per workbook. `verify` runs on workbooks of any size without a licence. In Python:
 `wb.verify(strict=True, limit=None)`.
 
-In 0.1.2, functions that need the platform's maths library (trigonometric, exponential, logarithmic and power
-functions, and those built on them such as `PMT`) can differ in the last bit between builds: on Apache POI's
-47813.xlsx the glibc Python wheel reports 12 strict divergences and the static musl Linux CLI 55. One maths library
-for every platform is the next engine change.
+Since 0.1.3, every function that needs a maths library (trigonometric, exponential, logarithmic and power functions,
+and those built on them such as `PMT`) uses one correctly rounded implementation on every platform, so the CLI, the
+Python wheel, the npm package and the browser checker give the same bits and the same strict verdict. On Apache POI's
+47813.xlsx, 0.1.2 reported 12 strict divergences from the glibc Python wheel and 55 from the static musl Linux CLI;
+0.1.3 reports 11 everywhere.
 
 Or check a workbook in your browser, with nothing uploaded: **https://calcwright.dev/check/**
 
