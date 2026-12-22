@@ -69,7 +69,9 @@ Since 0.1.3, every function that needs a maths library (trigonometric, exponenti
 and those built on them such as `PMT`) uses one correctly rounded implementation on every platform, so the CLI, the
 Python wheel, the npm package and the browser checker give the same bits and the same strict verdict. On Apache POI's
 47813.xlsx, 0.1.2 reported 12 strict divergences from the glibc Python wheel and 55 from the static musl Linux CLI;
-0.1.3 reports 11 everywhere.
+0.1.3 reports 11 everywhere. Since 0.1.4, `^` and `POWER` with a whole-number exponent compute the power the way
+Excel does, by repeated squaring, so `=(1-0.05)^4` gives Excel's 0.81450625 to the last bit; that is the same
+arithmetic on every platform too.
 
 Or check a workbook in your browser, with nothing uploaded: **https://calcwright.dev/check/**
 

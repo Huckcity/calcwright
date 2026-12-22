@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.4
+
+- `^` and `POWER` with a whole-number exponent now compute the power the way Excel does, by repeated squaring,
+  and match Excel's saved values bit for bit. Before, they used the correctly rounded power from 0.1.3, which
+  is closer to the exact answer but differs from Excel in the last digit: `=(1-0.05)^4` gave
+  0.8145062499999999 where Excel saves 0.81450625. On the 15,871 Enron workbooks, `verify --strict` finds
+  92,821 more bit-identical cells (divergent cells down from 343,926 to 251,105) and 16 more workbooks exact,
+  with no cell worse. Fractional exponents, the financial functions and `mathDigest()` don't change.
+- The CLI archives, Python wheels and npm package carry the licence (`LICENSE`) and a `THIRD-PARTY-NOTICES.txt`
+  listing every bundled open-source component and its licence. Wheels up to 0.1.3 shipped an empty licence file.
+
 ## 0.1.3
 
 - One maths library on every platform. `EXP`, `LN`, `LOG`, `LOG10`, `POWER` and `^`, the trigonometric and
